@@ -809,6 +809,10 @@ local function createToggleKeybind(name, defaultKey, toggleRef, toggleFunction)
 end
 
 orbitKeybind = createToggleKeybind("Orbit Key", "X", orbitToggle, function(state)
+    if not game:IsFocused() or game:GetService("UserInputService"):GetFocusedTextBox() then 
+        return 
+    end
+
     if state then
         if not orbitEnabled then
             if targetPlayer then
@@ -848,7 +852,11 @@ stompKeybind = createToggleKeybind("Stomp Key", "V", stompToggle, function(state
     end
 end)
 
-voidKeybind = createToggleKeybind("Void Key", "C", voidToggle, function(state)
+voidKeybind = createToggleKeybind("Void Key", "T", voidToggle, function(state)
+    if not game:IsFocused() or game:GetService("UserInputService"):GetFocusedTextBox() then 
+        return 
+    end
+
     if state then
         if not manualVoidEnabled then
             manualVoidEnabled = true
@@ -869,7 +877,6 @@ voidKeybind = createToggleKeybind("Void Key", "C", voidToggle, function(state)
         end
     end
 end)
-
 Window:Finalize()
 print("anti staff loooaded")
 notify("ANTI STAFF YAY!!!", "debrainers made this!!", 12)
