@@ -809,9 +809,9 @@ local function createToggleKeybind(name, defaultKey, toggleRef, toggleFunction)
 end
 
 orbitKeybind = createToggleKeybind("Orbit Key", "X", orbitToggle, function(state)
-    if not game:IsFocused() or game:GetService("UserInputService"):GetFocusedTextBox() then 
-        return 
-    end
+    local isTyping = game:GetService("UserInputService"):GetFocusedTextBox()
+    local isChatting = game:GetService("TextChatService").ChatInputBarConfiguration.IsFocused
+    if not game:IsFocused() or isTyping or isChatting then return end
 
     if state then
         if not orbitEnabled then
@@ -832,7 +832,7 @@ orbitKeybind = createToggleKeybind("Orbit Key", "X", orbitToggle, function(state
             teleporting = false
             orbitActive = false
             autoVoidActive = false
-            returnToStartPosition()
+            returnToStartPosition() 
             orbitStartPosition = nil
         end
     end
@@ -852,10 +852,10 @@ stompKeybind = createToggleKeybind("Stomp Key", "V", stompToggle, function(state
     end
 end)
 
-voidKeybind = createToggleKeybind("Void Key", "T", voidToggle, function(state)
-    if not game:IsFocused() or game:GetService("UserInputService"):GetFocusedTextBox() then 
-        return 
-    end
+voidKeybind = createToggleKeybind("Void Key", "C", voidToggle, function(state)
+    local isTyping = game:GetService("UserInputService"):GetFocusedTextBox()
+    local isChatting = game:GetService("TextChatService").ChatInputBarConfiguration.IsFocused
+    if not game:IsFocused() or isTyping or isChatting then return end
 
     if state then
         if not manualVoidEnabled then
