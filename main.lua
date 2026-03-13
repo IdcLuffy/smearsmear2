@@ -534,7 +534,7 @@ function startOrbit()
                                     break
                                 end
                             end
-                            task.wait(0.05)
+                            task.wait(0.01)
                         end
                         stompActive = false
                     end
@@ -631,9 +631,9 @@ function startVoid(isAutoVoid)
                 else
                     pcall(function()
                         humanoidRootPart.Position = Vector3.new(
-                            math.random(-99999, 99999),
-                            math.random(0, 99999),
-                            math.random(-99999, 99999)
+                            math.random(-50000, 50000),
+                            math.random(0, 50000),
+                            math.random(-50000, 50000)
                         )
                     end)
                 end
@@ -644,14 +644,14 @@ function startVoid(isAutoVoid)
                 else
                     pcall(function()
                         humanoidRootPart.Position = Vector3.new(
-                            math.random(-999999, 999999),
-                            math.random(0, 999999),
-                            math.random(-999999, 999999)
+                            math.random(-50000, 50000),
+                            math.random(0, 50000),
+                            math.random(-50000, 50000)
                         )
                     end)
                 end
             end
-            task.wait(0.01)
+            task.wait(0.05)
         end
     end)
 end
@@ -809,10 +809,6 @@ local function createToggleKeybind(name, defaultKey, toggleRef, toggleFunction)
 end
 
 orbitKeybind = createToggleKeybind("Orbit Key", "X", orbitToggle, function(state)
-    local isTyping = game:GetService("UserInputService"):GetFocusedTextBox()
-    local isChatting = game:GetService("TextChatService").ChatInputBarConfiguration.IsFocused
-    if not game:IsFocused() or isTyping or isChatting then return end
-
     if state then
         if not orbitEnabled then
             if targetPlayer then
@@ -832,7 +828,7 @@ orbitKeybind = createToggleKeybind("Orbit Key", "X", orbitToggle, function(state
             teleporting = false
             orbitActive = false
             autoVoidActive = false
-            returnToStartPosition() 
+            returnToStartPosition()
             orbitStartPosition = nil
         end
     end
@@ -853,10 +849,6 @@ stompKeybind = createToggleKeybind("Stomp Key", "V", stompToggle, function(state
 end)
 
 voidKeybind = createToggleKeybind("Void Key", "C", voidToggle, function(state)
-    local isTyping = game:GetService("UserInputService"):GetFocusedTextBox()
-    local isChatting = game:GetService("TextChatService").ChatInputBarConfiguration.IsFocused
-    if not game:IsFocused() or isTyping or isChatting then return end
-
     if state then
         if not manualVoidEnabled then
             manualVoidEnabled = true
@@ -877,6 +869,7 @@ voidKeybind = createToggleKeybind("Void Key", "C", voidToggle, function(state)
         end
     end
 end)
+
 Window:Finalize()
 print("anti staff loooaded")
 notify("ANTI STAFF YAY!!!", "debrainers made this!!", 12)
@@ -895,5 +888,7 @@ while true do
                 groupMonitor.activeUsers[username] = nil
             end
         end
+    end
+end
     end
 end
